@@ -32,8 +32,6 @@ Akademik yayın ve tez metinlerinden konu çıkaran, bu konuların yıllar için
 - [Ekran Görüntüleri](#ekran-görüntüleri)
 - [Bilinen Sınırlamalar](#bilinen-sınırlamalar)
 - [Gelecekteki Geliştirmeler](#gelecekteki-geliştirmeler)
-- [Katkıda Bulunma](#katkıda-bulunma)
-- [Lisans](#lisans)
 
 ---
 
@@ -377,34 +375,17 @@ Geliştirme sırasında kullanılan `default.db` dosyasındaki `articles` tablos
 
 Projenin mevcut sürümünde geliştirilmesi gereken bazı noktalar bulunmaktadır:
 
-- **Model tutarlılığı:** Gösterilen model skoru, gerçek bir coherence (konu tutarlılığı) metriği değildir. Ayrıca BERTopic için kullanılan skor şu an sabit bir değer üzerinden gösterilmektedir.
+- **Model değerlendirmesi:** Gösterilen model skoru gerçek bir konu tutarlılığı (coherence) metriği değildir. BERTopic için kullanılan skor da şu an sabit bir değer üzerinden gösterilmektedir.
 - **Metin temizleme:** Bazı İngilizce durak kelimeler ve Türkçe eklerden kaynaklanan anlamsız ifadeler konu çıktılarında görülebilmektedir.
 - **Veritabanı entegrasyonu:** Komut satırı akışı (`main.py`) ile örnek veri üreticisinin oluşturduğu veritabanı arasında henüz tam entegrasyon bulunmamaktadır.
 - **Bağımlılıklar:** `requirements.txt` dosyasında mevcut sürümde kullanılmayan bazı paketler bulunmaktadır.
 
-Bu sınırlamalar projenin mevcut geliştirme aşamasını yansıtmaktadır. İlerleyen sürümlerde model değerlendirme metriklerinin iyileştirilmesi, metin ön işlemenin güçlendirilmesi ve veritabanı entegrasyonunun tamamlanması hedeflenmektedir.
-
 ## Gelecekteki Geliştirmeler
 
-Aşağıdakiler henüz projede **bulunmayan**, eklenmesi planlanabilecek özelliklerdir:
-
-- Gerçek bir konu tutarlılığı ölçütünün (ör. C_v coherence) hesaplanması
-- Türkçe için kök bulma ve genişletilmiş durak sözcük listesi
-- Kelime grafiğinde gerçek konu–kelime ağırlıklarının kullanılması
-- `main.py` için komut satırı argümanları (veri dosyası, tablo adı, konu sayısı)
-- Analiz sonuçlarının CSV / Excel olarak dışa aktarılması
-- `requirements.txt` dosyasının kullanılan paketlere göre sadeleştirilmesi
-- Ön işleme ve analiz fonksiyonları için otomatik testler
-
-## Katkıda Bulunma
-
-Katkılara açığım. Bir hata bulursanız veya öneriniz varsa [Issues](../../issues) bölümünden bildirebilirsiniz.
-
-1. Depoyu fork'layın.
-2. Yeni bir dal oluşturun: `git checkout -b ozellik/yeni-ozellik`
-3. Değişikliklerinizi açıklayıcı mesajlarla commit'leyin.
-4. Dalınızı gönderip bir Pull Request açın.
-
-## Lisans
-
-Bu depoda henüz bir lisans dosyası bulunmamaktadır. Lisans eklenene kadar tüm hakları saklıdır.
+- Gerçek konu tutarlılığı ölçütlerinin (C_v coherence gibi) modele eklenmesi.
+- Türkçe metinler için daha kapsamlı ön işleme ve kök bulma yöntemlerinin uygulanması.
+- Kelime grafiklerinin gerçek konu–kelime ağırlıklarına göre oluşturulması.
+- Komut satırı üzerinden veri dosyası, tablo adı ve konu sayısı gibi parametrelerin belirlenebilmesi.
+- Analiz sonuçlarının CSV ve Excel formatlarında dışa aktarılması.
+- Kodun farklı bölümleri için otomatik testlerin eklenmesi.
+- Kullanılmayan bağımlılıkların temizlenerek `requirements.txt` dosyasının sadeleştirilmesi.
