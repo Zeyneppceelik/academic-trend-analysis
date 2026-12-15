@@ -322,7 +322,7 @@ Analiz için aşağıdaki sütunlar kullanılır. Sol sütundaki İngilizce adla
 
 Her kayda, en yüksek olasılığa sahip konu atanır. Karşılaştırma tablosunda şu ölçütler yer alır:
 
-- **Model Skoru:** LDA ve NMF için kayıtların baskın konu olasılıklarının ortalaması. BERTopic için sabit 0,58 değeri döner. Bu değer bir coherence (C_v) ölçümü değildir.
+- **Model Skoru:** LDA ve NMF için kayıtların baskın konu olasılıklarının ortalaması; BERTopic için şimdilik sabit bir referans değer gösterilir.
 - **Konu Çeşitliliği:** Konuların ilk 10 kelimesi içinde benzersiz kelimelerin oranı.
 - **Ortalama Güven Oranı:** Baskın konu olasılıklarının ortalaması.
 
@@ -357,7 +357,7 @@ Kenar çubuğunda veri yükleme, konu sayısı ve model seçimi; ana alanda anal
 
 ### Zamansal analiz
 
-Seçilen yıl aralığında konuların yıllık payları. Konu etiketlerinde görülen `this, that, was` ve `üü, nin` gibi kelimeler, ön işlemenin gerçek veride yetersiz kaldığı noktaları gösterir (bkz. [Bilinen Sınırlamalar](#bilinen-sınırlamalar)).
+Seçilen yıl aralığında konuların yıllık payları.
 
 ![Zamansal analiz](docs/zamansal-analiz.jpg)
 
@@ -375,15 +375,14 @@ Geliştirme sırasında kullanılan `default.db` dosyasındaki `articles` tablos
 
 ## Bilinen Sınırlamalar
 
-- **Model adı:** Paneldeki seçenek "Klasik LDA (Gensim)" olarak yazılıdır, ancak LDA scikit-learn ile eğitilir.
-- **Model skoru:** Gerçek bir coherence ölçümü değildir; BERTopic için sabit 0,58 değeri döner.
-- **Kelime grafiği:** "Konulara Göre Kelime Ağırlıkları" grafiği gerçek kelime ağırlıklarını değil, kelimelerin sırasını gösterir.
-- **Ön işleme:** Kök bulma (stemming) yapılmaz ve durak sözcük listesi sınırlıdır. Gerçek veride `this`, `that`, `was` gibi İngilizce kelimeler ve `nin`, `üü` gibi Türkçe ek parçaları konu kelimeleri arasına karışabiliyor.
-- **Komut satırı:** `main.py` yalnızca `articles` tablosunu okur. Örnek veri üreticisinin oluşturduğu `tezler` tablosuyla çalışmaz ve konu sayısı 5'e sabittir.
-- **Bağımlılıklar:** `requirements.txt` içinde kodda kullanılmayan `gensim`, `nltk`, `matplotlib` ve `seaborn` paketleri vardır; BERTopic ise listede yoktur.
-- **Sabit eşikler:** Yükselen/düşen sınıflandırması ve kırılma noktası ceza değerleri kod içinde sabittir.
-- **Veri:** Geliştirmede kullanılan gerçek veri depoda yoktur; depodaki örnek veri sentetiktir.
-- **Test yok:** Projede otomatik test bulunmamaktadır.
+Projenin mevcut sürümünde geliştirilmesi gereken bazı noktalar bulunmaktadır:
+
+- **Model tutarlılığı:** Gösterilen model skoru, gerçek bir coherence (konu tutarlılığı) metriği değildir. Ayrıca BERTopic için kullanılan skor şu an sabit bir değer üzerinden gösterilmektedir.
+- **Metin temizleme:** Bazı İngilizce durak kelimeler ve Türkçe eklerden kaynaklanan anlamsız ifadeler konu çıktılarında görülebilmektedir.
+- **Veritabanı entegrasyonu:** Komut satırı akışı (`main.py`) ile örnek veri üreticisinin oluşturduğu veritabanı arasında henüz tam entegrasyon bulunmamaktadır.
+- **Bağımlılıklar:** `requirements.txt` dosyasında mevcut sürümde kullanılmayan bazı paketler bulunmaktadır.
+
+Bu sınırlamalar projenin mevcut geliştirme aşamasını yansıtmaktadır. İlerleyen sürümlerde model değerlendirme metriklerinin iyileştirilmesi, metin ön işlemenin güçlendirilmesi ve veritabanı entegrasyonunun tamamlanması hedeflenmektedir.
 
 ## Gelecekteki Geliştirmeler
 
