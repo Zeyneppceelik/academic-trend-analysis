@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Veritabanı dosyaları (data/default.db gibi büyük dosyalar depoya eklenmez)
+*.db
+
+# Editör / sistem
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
