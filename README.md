@@ -186,7 +186,7 @@ Veritabanı dosyaları (`*.db`) `.gitignore` ile depo dışında tutulur.
 
 ### Gereksinimler
 
-- Python 3
+- Python 3.10 – 3.13
 - `requirements.txt` içindeki paketler
 - İsteğe bağlı: BERTopic
 
@@ -376,9 +376,8 @@ Geliştirme sırasında kullanılan `default.db` dosyasındaki `articles` tablos
 Projenin mevcut sürümünde geliştirilmesi gereken bazı noktalar bulunmaktadır:
 
 - **Model değerlendirmesi:** Gösterilen model skoru gerçek bir konu tutarlılığı (coherence) metriği değildir. BERTopic için kullanılan skor da şu an sabit bir değer üzerinden gösterilmektedir.
-- **Metin temizleme:** Bazı İngilizce durak kelimeler ve Türkçe eklerden kaynaklanan anlamsız ifadeler konu çıktılarında görülebilmektedir.
+- **Metin temizleme:** Türkçe kök bulma uygulanmadığı için aynı kelimenin farklı ekli biçimleri (eğitim, eğitimi gibi) ayrı kelimeler olarak değerlendirilmektedir.
 - **Veritabanı entegrasyonu:** Komut satırı akışı (`main.py`) ile örnek veri üreticisinin oluşturduğu veritabanı arasında henüz tam entegrasyon bulunmamaktadır.
-- **Bağımlılıklar:** `requirements.txt` dosyasında mevcut sürümde kullanılmayan bazı paketler bulunmaktadır.
 
 ## Gelecekteki Geliştirmeler
 
@@ -388,4 +387,4 @@ Projenin mevcut sürümünde geliştirilmesi gereken bazı noktalar bulunmaktad�
 - Komut satırı üzerinden veri dosyası, tablo adı ve konu sayısı gibi parametrelerin belirlenebilmesi.
 - Analiz sonuçlarının CSV ve Excel formatlarında dışa aktarılması.
 - Kodun farklı bölümleri için otomatik testlerin eklenmesi.
-- Kullanılmayan bağımlılıkların temizlenerek `requirements.txt` dosyasının sadeleştirilmesi.
+
