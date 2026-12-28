@@ -10,7 +10,13 @@ TURKISH_STOPWORDS = {
     "sonucu", "ama", "fakat", "lakin", "ancak", "ise", "çünkü", "ya", "hem", "ne",
     "elde", "edilen", "edildiği", "yapılmıştır", "incelenmiştir", "sunulmaktadır",
     "amaçlanmıştır", "tezde", "çalışmada", "araştırmada", "sonuçlar", "veriler",
-    "yöntemler", "modeller", "uygulamalar", "çözümler", "bölüm", "sistemleri"
+    "yöntemler", "modeller", "uygulamalar", "çözümler", "bölüm", "sistemleri",
+    "olduğu", "olduğunu", "çalışma", "çalışmanın", "çalışmada", "araştırma",
+    "araştırmanın", "sonuç", "sonucunda", "önemli", "arasında", "yer", "yeni",
+    "ortaya", "farklı", "nin", "nın", "bağlı", "ilgili", "amacı", "yapılan",
+    "tespit", "edilmiştir", "belirlenmiştir", "kullanılmıştır", "anahtar",
+    "çok", "ele", "ilk", "iki", "büyük", "konusu", "deki", "özet", "amaç",
+    "bulgular", "edildi", "kullanılarak", "açısından", "yönelik", "anlamlı"
 }
 
 ENGLISH_STOPWORDS = {
@@ -20,7 +26,12 @@ ENGLISH_STOPWORDS = {
     "over", "under", "again", "further", "then", "once", "here", "there", "when",
     "where", "why", "how", "all", "any", "both", "each", "few", "more", "most",
     "other", "some", "such", "no", "nor", "not", "only", "own", "same", "so",
-    "than", "too", "very", "s", "t", "can", "will", "just", "don", "should", "now"
+    "than", "too", "very", "s", "t", "can", "will", "just", "don", "should", "now",
+    "this", "that", "these", "those", "was", "were", "are", "been", "being", "have",
+    "has", "had", "which", "who", "their", "they", "its", "our", "also", "used",
+    "using", "study", "studies", "results", "result", "research", "found", "may",
+    "than", "while", "within", "among", "however", "according", "one", "two",
+    "different", "based", "new", "article", "method", "methods"
 }
 
 ALL_STOPWORDS = TURKISH_STOPWORDS.union(ENGLISH_STOPWORDS)
@@ -33,7 +44,8 @@ _STOPWORD_PATTERN = re.compile(
 
 
 def _vectorized_clean(series: pd.Series) -> pd.Series:
-    s = series.fillna("").str.lower()
+    # object türü Python regex motorunu kullandırır; Türkçe harfler kelime içinde bölünmez
+    s = series.fillna("").astype(object).str.replace("İ", "i", regex=False).str.lower()
     s = s.str.replace(_RE_DIGITS, ' ', regex=True)
     s = s.str.replace(_RE_PUNCT, ' ', regex=True)
     s = s.str.replace(_STOPWORD_PATTERN, '', regex=True)
