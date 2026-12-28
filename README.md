@@ -11,7 +11,7 @@ Akademik yayın ve tez metinlerinden konu çıkaran, bu konuların yıllar için
 <p align="center">
   <img src="docs/zamansal-analiz.jpg" alt="Yıllara göre konu oranları" width="100%">
   <br>
-  <sub>Zamansal analiz sekmesi: 35.742 kayıtlık veri setinde yıllara göre konu oranları</sub>
+  <sub>Zamansal analiz sekmesi: 35.742 kayıtlık veri setinde 2007–2023 arası konu oranları</sub>
 </p>
 
 ---
@@ -56,7 +56,7 @@ Binlerce yayının hangi konularda yoğunlaştığını, hangi alanların yükse
 ## Özellikler
 
 - **Esnek veri girişi:** CSV, Excel (`.xlsx`, `.xls`) veya SQLite (`.db`) dosyası yüklenebilir. Veritabanında `articles`, `tezler`, `thesis` veya `data` tablosu tercih edilir; İngilizce sütun adları otomatik olarak Türkçe karşılıklarına eşlenir.
-- **Metin ön işleme:** Başlık, özet ve anahtar kelimeler birleştirilir; küçük harfe çevirme, rakam/noktalama temizliği, Türkçe ve İngilizce durak sözcük ayıklama ve iki harften kısa kelimelerin çıkarılması uygulanır.
+- **Metin ön işleme:** Başlık, özet ve anahtar kelimeler birleştirilir; küçük harfe çevirme, rakam/noktalama temizliği, Türkçe ve İngilizce durak sözcük ayıklama ve üç harften kısa kelimelerin çıkarılması uygulanır.
 - **Filtreleme:** Disiplin, üniversite ve yıl aralığı. Disiplin ve üniversite listelerinde yalnızca en az 20 kaydı olan değerler gösterilir.
 - **Konu modelleme:** LDA, BERTopic veya ikisinin karşılaştırması. BERTopic kurulu değilse ya da hata verirse otomatik olarak NMF kullanılır. Konu sayısı 3–10 arasında seçilebilir.
 - **Zaman analizi:** Yıllık konu payları (%), PELT algoritmasıyla kırılma yılları ve üç yıllık trend tahmini (güven aralığıyla).
@@ -265,7 +265,7 @@ Panel açılırken sırasıyla `data/default.db` ve `data/akademik_tezler.db` do
 python main.py
 ```
 
-`main.py`, `data/default.db` içindeki `articles` tablosunu okur. Farklı bir dosya için `TREND_DB` ortam değişkeni kullanılabilir:
+`main.py`, panelle aynı sırayla `data/default.db` ve `data/akademik_tezler.db` dosyalarını arar. İkisi de yoksa örnek veriyi oluşturma komutunu gösterip durur. Farklı bir dosya için `TREND_DB` ortam değişkeni kullanılabilir:
 
 ```powershell
 # Windows (PowerShell)
@@ -377,7 +377,6 @@ Projenin mevcut sürümünde geliştirilmesi gereken bazı noktalar bulunmaktad�
 
 - **Model değerlendirmesi:** Gösterilen model skoru gerçek bir konu tutarlılığı (coherence) metriği değildir. BERTopic için kullanılan skor da şu an sabit bir değer üzerinden gösterilmektedir.
 - **Metin temizleme:** Türkçe kök bulma uygulanmadığı için aynı kelimenin farklı ekli biçimleri (eğitim, eğitimi gibi) ayrı kelimeler olarak değerlendirilmektedir.
-- **Veritabanı entegrasyonu:** Komut satırı akışı (`main.py`) ile örnek veri üreticisinin oluşturduğu veritabanı arasında henüz tam entegrasyon bulunmamaktadır.
 
 ## Gelecekteki Geliştirmeler
 

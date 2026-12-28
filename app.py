@@ -132,7 +132,8 @@ def _load_default_data() -> pd.DataFrame:
                 conn = sqlite3.connect(str(p))
                 df = _read_db_table(conn)
                 conn.close()
-                return df
+                if df is not None:
+                    return df
             except Exception:
                 continue
     return None

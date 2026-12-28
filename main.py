@@ -3,7 +3,6 @@ import sys
 import pandas as pd
 import sqlite3
 
-from data.sample_data_generator import generate_sample_academic_data
 from src.data_processing import prepare_academic_dataset, filter_dataset
 from src.topic_modeling import LDAModelTrainer, ModernBERTopicTrainer, compare_topic_models
 from src.temporal_analysis import (
@@ -17,6 +16,40 @@ from src.comparative_analysis import (
     classify_rising_falling_topics
 )
 
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+PREFERRED_TABLES = ["articles", "tezler", "thesis", "data"]
+
+
+def find_database() -> str:
+    """TREND_DB verilmişse onu, yoksa data/ klasöründeki ilk uygun veritabanını döndürür."""
+    env_path = os.environ.get("TREND_DB")
+    candidates = [env_path] if env_path else [
+        os.path.join(DATA_DIR, "default.db"),
+        os.path.join(DATA_DIR, "akademik_tezler.db"),
+    ]
+    for path in candidates:
+        if os.path.isfile(path) and os.path.getsize(path) > 0:
+            return path
+
+    sys.exit(
+        "Veritabanı bulunamadı: " + ", ".join(candidates) + "\n"
+        "Örnek veri oluşturmak için: python data/sample_data_generator.py"
+    )
+
+
+def read_database(db_path: str) -> pd.DataFrame:
+    """Veritabanındaki uygun tabloyu okur."""
+    conn = sqlite3.connect(db_path)
+    try:
+        tables = [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")]
+        if not tables:
+            sys.exit(f"Veritabanında tablo bulunamadı: {db_path}")
+        table = next((t for t in PREFERRED_TABLES if t in tables), tables[0])
+        return pd.read_sql(f'SELECT * FROM "{table}"', conn)
+    finally:
+        conn.close()
+
+
 def run_pipeline():
     print("=" * 70)
     print("AKADEMİK TREND ANALİZİ: KONU MODELLEME VE ZAMAN SERİSİ TAHMİNİ")
@@ -24,14 +57,9 @@ def run_pipeline():
     
     # Step 1: Data Preparation
     print("\n[1/5] Veri Seti Hazırlanıyor...")
-    db_path = os.environ.get(
-        "TREND_DB",
-        os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "default.db"),
-    )
-        
-    conn = sqlite3.connect(db_path)
-    df_raw = pd.read_sql("SELECT * FROM articles", conn)
-    conn.close()
+    db_path = find_database()
+    print(f"-> Veritabanı: {db_path}")
+    df_raw = read_database(db_path)
     
     # Map database columns to expected project columns
     column_mapping = {
